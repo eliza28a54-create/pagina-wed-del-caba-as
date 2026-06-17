@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Educativa Interactiva - JTC</title>
+    
+<header>
+    <a href="#">
+        <img src="C:\Users\Usuario\OneDrive\Desktop\producciones digitales\images.jpeg" alt="Logo de mi sitio" class="logo-derecha">
+    </a>
+</header>
+
+    <style>
+       
+       /* Contenedor principal de la cuadrícula de docentes */
+.teacher-grid {
+    display: grid;
+    /* Esto crea columnas automáticas que se ajustan al espacio disponible */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Tarjeta individual para cada docente */
+.teacher-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.teacher-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--brand-cyan);
+}
+
+/* Estilo de la foto */
+.teacher-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 2px solid var(--brand-cyan);
+}
+
+/* Estilo del nombre */
+.teacher-name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-pure);
+    font-size: 0.9rem;
+}
+
+/* Estilo del área/materia */
+.teacher-dept {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+    
+        /* Contenedor principal con scroll horizontal configurado */
+        .gallery-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap; /* Evita que las imágenes se vayan hacia abajo */
+            overflow-x: auto;  /* Activa la barra de desplazamiento horizontal */
+            overflow-y: hidden;/* Oculta desbordes verticales */
+            width: 100%;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        /* Estilos para las imágenes individuales (manteniendo el diseño del video) */
+        .gallery-container img {
+            width: 400px;
+            height: 300px;
+            border: 2px solid #392c25b5;
+            border-radius: 13px;
+            box-shadow: 4px 7px 7px 0px #23232330;
+            cursor: pointer;
+            margin: 0 10px;
+            flex-shrink: 0; /* Obliga a las imágenes a mantener sus 400px de ancho sin encogerse */
+            transition: 400ms;
+        }
+
+        /* Efectos Hover del video */
+        .gallery-container img:hover {
+            filter: grayscale(1);
+            transform: scale(1.03);
+        }
+    
+ 
+
+       /* --- ESTILOS DE LA GALERÍA HORIZONTAL --- */
+        .gallery-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap; 
+            overflow-x: auto;  
+            overflow-y: hidden;
+            width: 100%;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .gallery-container img {
+            width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border: 2px solid #392c25b5;
+            border-radius: 13px;
+            box-shadow: 4px 7px 7px 0px #23232330;
+            cursor: pointer;
+            margin: 0 10px;
+            flex-shrink: 0; 
+            transition: 400ms;
+        }
+
+        .gallery-container img:hover {
+            filter: grayscale(1);
+            transform: scale(1.03);
+        }
+       
+       /* --- PALETA DE COLORES DARK TECH PREMIUM --- */
+        :root {
+            --bg-main: #0b0f19;         /* Fondo espacial profundo */
+            --bg-card: #131c2e;         /* Tarjetas y módulos flotantes */
+            --bg-nav: #131c2e;          /* Barra de navegación */
+            --text-pure: #ffffff;       /* Textos principales */
+            --text-muted: #94a3b8;      /* Descripciones técnicas */
+            --brand-cyan: #06b6d4;      /* Cian brillante para tecnología y acentos */
+            --brand-glow: rgba(6, 182, 212, 0.15);
+            --correct: #10b981;         /* Verde éxito */
+            --wrong: #ef4444;           /* Rojo error */
+            --border-subtle: #1e293b;   /* Líneas divisorias elegantes */
+            --radius-lg: 20px;          /* Esquinas redondeadas ultra modernas */
+            --radius-md: 12px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-pure);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container-app {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            flex: 1;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN ESTILO CÁPSULA FLOTANTE --- */
+        nav {
+            background-color: var(--bg-nav);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-logo-area h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, var(--brand-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-logo-area p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .menu-list {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .menu-node {
+            position: relative;
+        }
+
+        .menu-action {
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 10px 18px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .menu-action:hover {
+            color: var(--text-pure);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Estilo activo por JS */
+        .menu-node.active-tab .menu-action {
+            background-color: var(--brand-glow);
+            color: var(--brand-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        /* --- CONTENEDOR DE IMÁGENES EN EL MENÚ --- */
+        .menu-images-container {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            max-width: 350px;
+            padding: 4px;
+            background: rgba(11, 15, 25, 0.5);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .menu-images-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .menu-images-container::-webkit-scrollbar-thumb {
+            background: var(--brand-cyan);
+            border-radius: 10px;
+        }
+
+        .menu-img-node {
+            width: 35px;
+            height: 35px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .menu-img-node:hover {
+            transform: scale(1.15);
+            border-color: var(--brand-cyan);
+            box-shadow: 0 0 8px var(--brand-glow);
+        }
+
+        /* --- SECCIÓN GALERÍA DE 40 IMÁGENES (PANELES) --- */
+        .gallery-grid-40 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+            background: rgba(11, 15, 25, 0.4);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .gallery-grid-40::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .gallery-grid-40::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 10px;
+        }
+        
+        .gallery-grid-40::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-cyan);
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: #070a12;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .img-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(11, 15, 25, 0.8);
+            color: var(--brand-cyan);
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        /* --- MENÚ DESPLEGABLE DINÁMICO --- */
+        .dropdown {
+            position: absolute;
+            top: 130%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: var(--bg-card);
+            min-width: 250px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            list-style: none;
+            border: 1px solid var(--border-subtle);
+            padding: 8px;
+            display: none;
+            opacity: 0;
+            z-index: 3000;
+            transition: var(--transition);
+        }
+
+        .dropdown.show-dropdown {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 10px 14px;
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .dropdown a:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--text-pure);
+            padding-left: 18px;
+        }
+
+        /* --- ÁREA DE TRABAJO --- */
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 45px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .view-panel.active-panel {
+            display: flex;
+            animation: panelFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            color: var(--text-pure);
+        }
+
+        .panel-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: var(--brand-cyan);
+            font-size: 1.1rem;
+            margin: 24px 0 12px 0;
+        }
+
+        p {
+            line-height: 1.75;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        ul li::before {
+            content: "→";
+            position: absolute;
+            left: 4px;
+            color: var(--brand-cyan);
+            font-weight: bold;
+        }
+
+        /* --- TABLAS --- */
+        .table-responsive {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            margin-top: 20px;
+            background-color: rgba(11, 15, 25, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        th {
+            background-color: rgba(11, 15, 25, 0.6);
+            color: var(--text-pure);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-subtle);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border-subtle);
+            color: #cbd5e1;
+        }
+
+        /* --- FILTROS INTERACTIVOS DE DOCENTES --- */
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active-filter {
+            background-color: var(--brand-cyan);
+            color: var(--bg-main);
+            border-color: var(--brand-cyan);
+            box-shadow: 0 0 10px var(--brand-glow);
+        }
+
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .teacher-card {
+            background-color: rgba(11, 15, 25, 0.4);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .teacher-card:hover {
+            border-color: var(--brand-cyan);
+            transform: translateY(-2px);
+        }
+
+        .teacher-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-pure);
+        }
+
+        .teacher-role {
+            font-size: 0.8rem;
+            color: var(--brand-cyan);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .teacher-dept {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- RECUADROS INTERACTIVOS --- */
+        .interactive-box {
+            background: linear-gradient(135deg, rgba(13, 28, 46, 0.8), rgba(11, 15, 25, 0.9));
+            border: 1px dashed var(--brand-cyan);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .interactive-box h4 {
+            color: var(--brand-cyan);
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .circuit-simulation {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .light-bulb {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #334155;
+            border: 3px solid #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .light-bulb.bulb-on {
+            background-color: #fef08a;
+            border-color: #eab308;
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.6);
+        }
+
+        .btn-tech {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-pure);
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-tech:hover {
+            background-color: var(--brand-cyan);
+            color: var(--bg-main);
+        }
+
+        .quiz-option {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .quiz-option.correct-choice {
+            background-color: rgba(16, 185, 129, 0.15);
+            border-color: var(--correct);
+            color: #a7f3d0;
+        }
+
+        .quiz-option.wrong-choice {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-color: var(--wrong);
+            color: #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.3);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+    <div class="container-app">
+
+        <nav>
+            <div class="brand-logo-area">
+                <header>
+    <a href="#">
+        <img src="C:\Users\Usuario\OneDrive\Desktop\producciones digitales\images.jpeg" alt="Logo de mi sitio" class="logo-derecha">
+    </a>
+</header>
+                <h1>Instituto "José Trinidad Cabañas"</h1>
+                <p>Laboratorio Web de Aprendizaje Técnico e Interactivo</p>
+            </div>
+               <ul class="menu-list">
+                <li class="menu-node active-tab" id="tab-inicio">
+                    <a class="menu-action" onclick="switchPanel('inicio', 'tab-inicio')">Inicio</a>
+                </li>
+                 
+                <li class="menu-node dropdown-trigger" id="tab-quienes">
+                    <a class="menu-action">Quiénes Somos</a>
+                    <div class="dropdown">
+                        <a onclick="switchPanel('historia', 'tab-quienes')">Reseña Histórica</a>
+                        <a onclick="switchPanel('mision-vision', 'tab-quienes')">Misión y Visión</a>
+                    </div>
+                </li>
+
+                <li class="menu-node dropdown-trigger" id="tab-carreras">
+                    <a class="menu-action">Carreras</a>
+                    <div class="dropdown">
+                        <a onclick="switchPanel('galeria-electricidad', 'tab-carreras')">Electricidad</a>
+                         <a onclick="switchPanel('galeria-informática', 'tab-carreras')">Informática</a>
+                          <a onclick="switchPanel('galeria-btp', 'tab-carreras')">BTP FC</a>
+                           <a onclick="switchPanel('galeria-bch', 'tab-carreras')">BCH</a>
+                    </div>
+                </li>
+                
+                <li class="menu-node dropdown-trigger" id="tab-talleres">
+                    <a class="menu-action">Areas Tecnicas</a>
+                    <div class="dropdown">
+                        <a onclick="switchPanel('galeria-electricidad', 'tab-talleres')">Taller de Electricidad</a>
+                        <a onclick="switchPanel('galeria-madera', 'tab-talleres')">Taller de Madera</a>
+                        <a onclick="switchPanel('galeria-hogar', 'tab-talleres')">Taller de Hogar</a>
+                        <a onclick="switchPanel('galeria-estructuras', 'tab-talleres')">Taller de Estructuras Metálicas</a>
+
+                    </div>
+                </li>
+
+                <li class="menu-node dropdown-trigger" id="tab-docentes">
+                    <a class="menu-action">Docentes</a>
+                    <div class="dropdown">
+                        <a onclick="switchPanel('historia-docentes', 'tab-docentes')">Cuerpo Fundador</a>
+                        <a onclick="switchPanel('personal-actual', 'tab-docentes')">Planta Organizativa</a>
+                    </div>
+                </li>
+                
+                <li class="menu-node" id="tab-jornadas">
+                    <a class="menu-action" onclick="switchPanel('jornadas', 'tab-jornadas')">Jornadas</a>
+                </li>
+
+            </ul>
+        </nav>
+</div>
+        <div class="workspace">
+
+            <div id="inicio" class="view-panel active-panel" >
+                <h2>Portal Educativo del Diagnóstico Institucional</h2>
+                <p class="panel-subtitle">Una experiencia interactiva construida con estándares de ingeniería de software.</p>
+                <p>Bienvenido a la plataforma web interactiva del Instituto Polivalente "José Trinidad Cabañas" de Olanchito, Yoro. Este sitio web une el diseño premium en modo oscuro con módulos de aprendizaje real basados en código de programación nativo.</p>
+                <p>Explore los menús para interactuar con los simuladores de talleres, las estructuras organizativas y las estadísticas del cuerpo docente.</p>
+            </div>
+            </div>
+
+    </div>  
+            <div id="galeria-electricidad" class="view-panel">
+                <h2>Electricidad</h2>
+                <p class="panel-subtitle">Electricidad: Se especializa en el diseño y ejecución de instalaciones eléctricas residenciales y comerciales. Los estudiantes desarrollan competencias en el manejo de circuitos, tableros eléctricos, normas de seguridad industrial y lectura de diagramas esquemáticos.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\703503806_122186426006930604_1361450792028680105_n.jpg" alt="Imagen 1">
+             <img src= "C:\Users\Usuario\Downloads\Nueva carpeta\103308368_125768465811307_6300910699540621667_n.jpg"alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\704427602_122186426264930604_2656790351158114466_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\704801776_122186426354930604_6345295635393798452_n.jpg" alt="Imagen 6"></div>   
+    </div>
+       
+    <div id="galeria-informática" class="view-panel">
+                <h2>Informática</h2>
+                <p class="panel-subtitle">Informática: Se especializa en el diseño y ejecución de instalaciones informáticas residenciales y comerciales. Los estudiantes desarrollan competencias en el manejo de redes, servidores, normas de seguridad informática y lectura de diagramas lógicos.</p>
+
+     <div class="gallery-container"  style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\555381392_122134520918930604_6058703696231398207_n.jpg" alt="Imagen 1">
+        <img src= "C:\Users\Usuario\Downloads\Nueva carpeta\555547842_122134516124930604_6817519967498765744_n.jpg" alt="Imagen 4">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\562393191_122138740796930604_7395138773543301269_n.jpg" alt="Imagen 5">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\565339116_122138741330930604_3269275575911592698_n.jpg" alt="Imagen 6">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\561403319_122138982374930604_2613449883626541863_n.jpg" alt="Imagen 1">
+        <img src= "C:\Users\Usuario\Downloads\Nueva carpeta\561246548_122138982410930604_3492414578645154579_n.jpg" alt="Imagen 4">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\564724752_122139958184930604_1248378836517781000_n.jpg" alt="Imagen 5">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\564724752_122139958184930604_1248378836517781000_n.jpg" alt="Imagen 6">
+        <img src= "C:\Users\Usuario\Downloads\Nueva carpeta\628289878_122164915184930604_165718775807237395_n.jpg" alt="Imagen 4">
+        <img src="C:\Users\Usuario\Downloads\Nueva carpeta\629752330_122164915172930604_2444068600140218954_n.jpg" alt="Imagen 6">
+        
+     </div>
+     </div> 
+
+     <div id="galeria-btp" class="view-panel">
+                <h2>Bachillerato Técnico en Finanzas y Contabilidad</h2>
+                <p class="panel-subtitle">BTP en Contaduría y Finanzas: Está orientada a la gestión administrativa de negocios. Los alumnos dominan la contabilidad básica y avanzada, el registro de libros contables, el cálculo de impuestos, auditoría y el uso de software contable para empresas.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\691072972_122183996942930604_8431663646332687313_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\692340581_122183996654930604_2698982420001284776_n.jpg"alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\696941293_122185413650930604_57841563468461261_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\700531008_122185413770930604_8634278429451275752_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+    <div id="galeria-bch" class="view-panel">
+                <h2>Bachillerato en Ciencias y Humanidades </h2>
+                <p class="panel-subtitle">BCH en Humanidades: A diferencia de las técnicas, esta carrera se enfoca en el desarrollo de capacidades analíticas, comunicativas y de pensamiento crítico. Prepara a los estudiantes principalmente para el ingreso a la universidad mediante una base sólida en literatura, historia, filosofía, matemáticas avanzadas y ciencias sociales.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\691280615_122183997902930604_133625819790689430_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\692556805_122183997878930604_1883369640499416024_n.jpg"alt="Imagen 4">
+             </div>   
+    </div>
+
+    <div id="galeria-electricidad" class="view-panel">
+                <h2>Taller de  Electricidad</h2>
+                <p class="panel-subtitle">Electricidad: Se especializa en el diseño y ejecución de instalaciones eléctricas residenciales y comerciales. Los estudiantes desarrollan competencias en el manejo de circuitos, tableros eléctricos, normas de seguridad industrial y lectura de diagramas esquemáticos.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\703503806_122186426006930604_1361450792028680105_n.jpg" alt="Imagen 1">
+             <img src= "C:\Users\Usuario\Downloads\Nueva carpeta\103308368_125768465811307_6300910699540621667_n.jpg"alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\704427602_122186426264930604_2656790351158114466_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\704801776_122186426354930604_6345295635393798452_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+    <div id="galeria-estructuras" class="view-panel">
+                <h2>Taller de  Estructuras Metálicas</h2>
+                <p class="panel-subtitle">Estructuras Metálicas: Es una formación industrial centrada en la soldadura (arco eléctrico, oxiacetilénica) y el trabajo en hierro. Permite a los alumnos construir estructuras básicas, puertas, ventanas y mobiliario metálico, aplicando técnicas de corte y ensamblaje.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\709567744_122187529136930604_8566155391045492420_n.jpg"alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\708958806_122187529118930604_7988564755316826098_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\709577412_122187528932930604_4567508194268098353_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\709670641_122187528968930604_8126215247224115930_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+    <div id="galeria-madera" class="view-panel">
+                <h2>Taller de  Madera</h2>
+                <p class="panel-subtitle">Madera: Se especializa en el diseño y ejecución de muebles y estructuras de madera. Los estudiantes desarrollan competencias en el corte, lijado, ensamblaje y acabado de piezas de madera, utilizando herramientas y técnicas tradicionales y modernas.</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\667819028_122177418944930604_8272973759508784738_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\654230426_122174243300930604_2279662882649494090_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\656678470_122174243312930604_2736060506349723696_n.jpg"alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\657342677_122174243330930604_8747941391055867331_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\560617281_122138996966930604_1117632840793240293_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\101941600_125768369144650_7034594658310809052_n.jpg"alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\667819028_122177418944930604_8272973759508784738_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+
+    <div id="galeria-hogar" class="view-panel">
+                <h2>Taller de  Hogar (Alimentos)</h2>
+                <p class="panel-subtitle">Evidencias e infraestructura técnica de talleres mecánicos, ebanistería y electricidad (40 Capturas).</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\640025072_122166981548930604_3121850700121154742_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\558984722_122137609598930604_3867849075707701657_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\542758984_122129456612930604_7310833456217699135_n.jpg"alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\634806237_122166981146930604_6835464111406615727_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\636856437_122166981134930604_7997605635432571293_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\561965086_122138997044930604_2609553896501205144_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+
+    <div id="galeria-hogar" class="view-panel">
+                <h2>Taller de  Hogar (Alimentos)</h2>
+                <p class="panel-subtitle">Evidencias e infraestructura técnica de talleres mecánicos, ebanistería y electricidad (40 Capturas).</p>
+
+             <div class="gallery-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 15px; padding: 10px;">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\640025072_122166981548930604_3121850700121154742_n.jpg" alt="Imagen 1">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\558984722_122137609598930604_3867849075707701657_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\542758984_122129456612930604_7310833456217699135_n.jpg"alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\634806237_122166981146930604_6835464111406615727_n.jpg" alt="Imagen 4">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\636856437_122166981134930604_7997605635432571293_n.jpg" alt="Imagen 5">
+             <img src="C:\Users\Usuario\Downloads\Nueva carpeta\561965086_122138997044930604_2609553896501205144_n.jpg" alt="Imagen 6"></div>   
+    </div>
+
+            <div id="historia" class="view-panel">
+                <h2>Reseña Histórica Institucional</h2>
+                <p class="panel-subtitle">Nuestra herencia y trayectoria en la educación media.</p>
+                <p>Fundado originalmente en 1968 bajo una modalidadd de administración privada, el instituto comenzó ofreciendo el Ciclo Común de Cultura General, Secretariado Comercial y Bachillerato en Ciencias y Letras en un local rentado.</p>
+                <p>El Profesor Ramón Durán Hernández, director fundador, impulsó este proyecto para ofrecer alternativas accesibles de superación a las personas trabajadoras y jóvenes en horarios nocturnos.</p>
+                <p>En el año de 1987 el Congreso Nacional aprobó su oficialización definitiva del Estado, y para el año 2002 la institución se trasladó a sus instalaciones modernas en la Colonia Jacobo V. Cárcamo.</p>
+            </div>
+
+            <div id="mision-vision" class="view-panel">
+                <h2>Filosofía Estratégica</h2>
+                <p class="panel-subtitle">Nuestra guía en la excelencia formativa.</p>
+                <h3>Misión</h3>
+                <p>Somos una Institución Educativa comprometida a inculcar los valores morales, culturales e intelectuales para formar hombres y mujeres de bien, capaces de contribuir al desarrollo de nuestro país con una sólida formación en las áreas de Ciclo Básico Técnico, Bachillerato Técnico en Computación y Educación Comercial.</p>
+                <h3>Visión</h3>
+                <p>Ser una institución educativa líder, formando jóvenes capaces de poner en práctica los conocimientos técnicos y científicos en la vida laboral y social.</p>
+            </div>
+
+            <div id="galeria-electricidad" class="view-panel">
+                <h2>Taller de Electricidad e Interactividad</h2>
+                <p class="panel-subtitle">Laboratorio práctico digital de instalaciones residenciales.</p>
+                <p> Electricidad: Se especializa en el diseño y ejecución de instalaciones eléctricas residenciales y comerciales. Los estudiantes desarrollan competencias en el manejo de circuitos, tableros eléctricos, normas de seguridad industrial y lectura de diagramas esquemáticos.</p>
+
+
+            </div>
+
+            <div id="galeria-madera" class="view-panel">
+                <h2>Taller de Madera (Carpintería Técnica)</h2>
+                <p class="panel-subtitle">Instrucción industrial aplicada a la ebanistería comercial.</p>
+                <p>El Taller de Madera capacita al estudiante desde la interpretación de planos técnicos hasta el acabado comercial de muebles, fortaleciendo la producción técnica del municipio.</p>
+                <ul>
+                    <li>Lectura analítica de planos y maquetación de piezas.</li>
+                    <li>Normas de seguridad y protección respiratoria industrial.</li>
+                    <li>Técnicas de acabados comerciales y lacados protectores.</li>
+                </ul>
+                <p> Madera: Los estudiantes aprenden el manejo de herramientas de carpintería y maquinaria industrial para la fabricación de muebles. Esta área enseña desde la interpretación de planos técnicos hasta los procesos de acabado, lijado y barnizado, fomentando habilidades para el emprendimiento local.</p>
+            </div>
+
+             <div id="historia-docentes" class="view-panel">
+                <h2>Cuerpo Docente Fundador</h2>
+                <p class="panel-subtitle">Registro histórico de los catedráticos pioneros ad-honorem del instituto.</p>
+                <p>Homenaje a los valientes profesionales que donaron su tiempo y conocimiento en los inicios de la institución para brindar educación a la comunidad:</p>
+                <ul>
+                    <li><strong>Profesor Ramón Durán Hernández</strong> (Director Fundador e Impulsor)</li>
+                    <li><strong>P.M. Celedón Morales</strong> (Catedrático Pionero del Área Comercial)</li>
+                    <li><strong>Profesora Vidalina Caballero</strong> (Docente Fundadora de Aula)</li>
+                    <li><strong>Profesora Crístelia Soto</strong> (Docente Fundadora de Aula)</li>
+                    <li><strong>Profesor Carlos Ramos Martínez</strong> (Docente Fundador de Aula)</li>
+                    <li><strong>Profesora Esther Durán Soto</strong> (Segunda Directora Histórica del Centro)</li>
+                  </ul>
+             </div>
+
+<div id="personal-actual" class="view-panel">
+    <h2>Planta Organizativa</h2>
+    <p class="panel-subtitle">Registro de los 40 docentes activos en la institución.</p>
+
+    <div class="teacher-grid">
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\justa.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Justa Geovanny Spears</span>
+            <span class="teacher-dept">Directora</span>
+        </div>
+
+         <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\sud.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Israël Ramírez</span>
+            <span class="teacher-dept">Sud-Director</span>
+        </div>
+
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\norma.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Norma Quesada</span>
+            <span class="teacher-dept">Secretaria</span>
+        </div>
+
+         <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\rosi.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Rosibel Martínez</span>
+            <span class="teacher-dept">Orientadora</span>
+        </div>
+
+        
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Downloads\Riseldi.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Riseldi Larios</span>
+            <span class="teacher-dept">Área de Educación Física Y Deportes</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Downloads\Yadira.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Yadira Reyes</span>
+            <span class="teacher-dept">Area de Matemáticas</span>
+        </div>
+
+            <div class="teacher-card">
+                <img src="C:\Users\Usuario\Downloads\Ronal.jpg"  alt="Docente" class="teacher-img">
+                <span class="teacher-name">Ing. Ronal Munguia</span>
+                <span class="teacher-dept">Area de Matemáticas</span>
+</div>
+                <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\SHeyla.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Sheyla Paz</span>
+            <span class="teacher-dept">Area de Español</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\German.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. German Miralda</span>
+            <span class="teacher-dept">Area de Contaduría y Finanzas</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Armando.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Armando Montoya</span>
+            <span class="teacher-dept">Area de Ciencias Sociales</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Edith.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Edith Ramos</span>
+            <span class="teacher-dept">Area de Ciencias Sociales</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Maria.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. María Del Rosario Chacón</span>
+            <span class="teacher-dept">Area de Artes</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Fatima.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Fatima Martinez</span>
+            <span class="teacher-dept">Orientadora</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Olga.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Olga Reyes</span>
+            <span class="teacher-dept">Consejera</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Fiama.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Fiama Euceda</span>
+            <span class="teacher-dept">Area de Sociales</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Downloads\Leonor.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Leonor Banegas</span>
+            <span class="teacher-dept">Coordinadora del Área de Informática</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\alba.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Alba Andino</span>
+            <span class="teacher-dept">Area de Ciencias Naturales</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\alejandro.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Alejandro Delarca</span>
+            <span class="teacher-dept">Area de Madera</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\claudia.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Claudia Reyes</span>
+            <span class="teacher-dept">Area de Electricidad</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\daniel.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Jose Daniel Moncada</span>
+            <span class="teacher-dept">Informática</span>
+        </div>
+
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\donaldo.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Donaldo Rosales</span>
+            <span class="teacher-dept">Area de Matemáticas</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="C:\Users\Usuario\Music\edy.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Edy Pastor</span>
+            <span class="teacher-dept">Area de Electricidad</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\elvin.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Francis Carias</span>
+            <span class="teacher-dept">Area de Hogar(Alimentos)</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\erika.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Erika López</span>
+            <span class="teacher-dept">Area de Ciencias Naturales</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\ingles.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Jose Andres Soto</span>
+            <span class="teacher-dept">Area de Ingles</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\isabel.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Isabel Cristina</span>
+            <span class="teacher-dept">Area de Hogar(Corte y Confección)</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\rita.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Rita Tejeda</span>
+            <span class="teacher-dept">Area de Electricidad</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\oscar.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Oscar Hernandez</span>
+            <span class="teacher-dept">Coordinador de areas tecnicas</span>
+        </div>
+
+        <div class="teacher-card">
+            <img src="c:\Users\Usuario\Music\yolin.jpg" alt="Docente" class="teacher-img">
+            <span class="teacher-name">Lic. Yolin Obed</span>
+            <span class="teacher-dept">Informática</span>
+        </div>
+
+    </div>
+</div>
+
+              <div id="personal-actual" class="view-panel">
+                <h2>Organigrama y Control de Personal Activo</h2>
+                <p class="panel-subtitle">Consola de visualización de los 63 docentes calificados del centro educativo.</p>
+                <p>El instituto cuenta con una planilla sólida estructurada en departamentos especializados. Utiliza los siguientes controladores de JavaScript para filtrar el personal por su área pedagógica:</p>
+                
+                <div class="filter-container">
+                    <button class="filter-btn active-filter" onclick="filterTeachers('todos', this)">Todos (63 Docentes)</button>
+                    <button class="filter-btn" onclick="filterTeachers('directiva', this)">Directiva y Apoyo</button>
+                    <button class="filter-btn" onclick="filterTeachers('tecnica', this)">Área Técnica Industrial</button>
+                    <button class="filter-btn" onclick="filterTeachers('comercial', this)">Área Comercial y Finanzas</button>
+                    <button class="filter-btn" onclick="filterTeachers('ciencias', this)">Ciencias y Letras</button>
+                </div>
+
+                <div class="teacher-grid" id="grid-docentes">
+                    <div class="teacher-card" data-dept="directiva">
+                        <span class="teacher-name">Oficina de Dirección Docente</span>
+                        <span class="teacher-role">Planificación y Gestión</span>
+                        <span class="teacher-dept">Dirección General</span>
+                    </div>
+                    <div class="teacher-card" data-dept="directiva">
+                        <span class="teacher-name">Departamento de Orientación</span>
+                        <span class="teacher-role">Apoyo Psicopedagógico</span>
+                        <span class="teacher-dept">Bienestar Estudiantil</span>
+                    </div>
+                    <div class="teacher-card" data-dept="directiva">
+                        <span class="teacher-name">Consejería de Estudiantes</span>
+                        <span class="teacher-role">Control Conductual y Disciplina</span>
+                        <span class="teacher-dept">Apoyo Institucional</span>
+                    </div>
+                    <div class="teacher-card" data-dept="tecnica">
+                        <span class="teacher-name">Instructores de Informática</span>
+                        <span class="teacher-role">Programación y Redes</span>
+                        <span class="teacher-dept">BTP en Informática</span>
+                    </div>
+                    <div class="teacher-card" data-dept="tecnica">
+                        <span class="teacher-name">Maestros de Taller de Madera</span>
+                        <span class="teacher-role">Carpintería ebanistería</span>
+                        <span class="teacher-dept">Área Técnica Básica</span>
+                    </div>
+                    <div class="teacher-card" data-dept="tecnica">
+                        <span class="teacher-name">Maestros de Estructuras Metálicas</span>
+                        <span class="teacher-role">Soldadura Industrial</span>
+                        <span class="teacher-dept">Área Técnica Básica</span>
+                    </div>
+                    <div class="teacher-card" data-dept="tecnica">
+                        <span class="teacher-name">Maestros de Electricidad</span>
+                        <span class="teacher-role">Electrotecnia Avanzada</span>
+                        <span class="teacher-dept">BTP en Electricidad</span>
+                    </div>
+                    <div class="teacher-card" data-dept="comercial">
+                        <span class="teacher-name">Instructores de Finanzas</span>
+                        <span class="teacher-role">Contabilidad y Auditoría</span>
+                        <span class="teacher-dept">BTP Contaduría y Finanzas</span>
+                    </div>
+                    <div class="teacher-card" data-dept="ciencias">
+                        <span class="teacher-name">Cuerpo Docente de Ciencias Puras</span>
+                        <span class="teacher-role">Física, Química y Matemáticas</span>
+                        <span class="teacher-dept">Modalidad BCH y Ciclo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jornadas" class="view-panel">
+                <h2>Organización de Jornadas Académicas</h2>
+                <p class="panel-subtitle">Control de cobertura para las necesidades de Olanchito.</p>
+               <div class="table-responsive">
+    <div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Jornada Académica</th>
+                <th>Horario de Atención</th>
+                <th>Carreras Disponibles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>J-01</td>
+                <td>Matutina</td>
+                <td>7:00 AM - 12:30 PM</td>
+                <td>BTPI en Informática, BCH en Ciencias y Humanidades, BTP en Electricidad.</td>
+            </tr>
+            <tr>
+                <td>J-02</td>
+                <td>Vespertina</td>
+                <td>12:30 PM - 5:30 PM</td>
+                <td>BTPI en Informática, BCH en Ciencias y Humanidades, BTP en Electricidad, Ciclo basico, Areas técnicas</td>
+            </tr>
+            <tr>
+                <td>J-03</td>
+                <td>Nocturna</td>
+                <td>5:30 PM - 9:30 PM</td>
+                <td>BTPI en Informática, BTP Acelerado, BTP en Contaduría y Finanzas.</td>
+            </tr>
+            <tr>
+                <td>J-04</td>
+                <td>ISEMED</td>
+                <td>Sábado 12:00 PM - 5:00 PM / Domingo 7:00 AM - 12:00 PM</td>
+                <td>BTPI en Informática, BCH en Ciencias y Humanidades, BTP en Contaduría y Finanzas.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+            <div id="evaluacion-panel" class="view-panel">
+                <h2>Módulo de Comprobación de Saberes</h2>
+                <p class="panel-subtitle">Ponte a prueba con este entorno evaluativo interactivo alimentado por JavaScript.</p>
+                <div class="interactive-box">
+                    <p id="question-text" style="margin-bottom: 20px; font-weight: 600;">¿Cuál es el lema oficial impreso en la identidad del Instituto José Trinidad Cabañas?</p>
+                    <div id="options-container">
+                        <div class="quiz-option" onclick="verifyAnswer(this, false)">A) Educación, Ciencia y Progreso</div>
+                        <div class="quiz-option" onclick="verifyAnswer(this, true)">B) Trabajo, Estudio y Disciplina</div>
+                        <div class="quiz-option" onclick="verifyAnswer(this, false)">C) Honestidad, Esfuerzo y Superación</div>
+                    </div>
+                    <div id="feedback-area"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            &copy; 2026 Instituto Técnico Polivalente "José Trinidad Cabañas". Desarrollado como Proyecto Académico de Alto Rendimiento.
+        </footer>
+
+    </div>
+
+    <script>
+        // 1. DESPLEGABLES CON EVENTOS EN MOUSE
+        document.addEventListener("DOMContentLoaded", function() {
+            const triggers = document.querySelectorAll('.dropdown-trigger');
+            triggers.forEach(function(item) {
+                const submenu = item.querySelector('.dropdown');
+                item.addEventListener('mouseenter', function() {
+                    submenu.style.display = 'block';
+                    setTimeout(() => submenu.classList.add('show-dropdown'), 10);
+                });
+                item.addEventListener('mouseleave', function() {
+                    submenu.classList.remove('show-dropdown');
+                    setTimeout(() => {
+                        if(!submenu.classList.contains('show-dropdown')) submenu.style.display = 'none';
+                    }, 200);
+                });
+            });
+        });
+
+        // 2. CAMBIO DE PANELES ACTIVOS
+        function switchPanel(panelId, tabId) {
+            document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active-panel'));
+            document.querySelectorAll('.menu-list .menu-node').forEach(t => t.classList.remove('active-tab'));
+
+            document.getElementById(panelId).classList.add('active-panel');
+            if(tabId) document.getElementById(tabId).classList.add('active-tab');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 3. LOGICA JAVASCRIPT: FILTRO DEL CUERPO DOCENTE EN TIEMPO REAL
+        function filterTeachers(category, buttonElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-filter'));
+            buttonElement.classList.add('active-filter');
+
+            const cards = document.querySelectorAll('.teacher-card');
+            
+            cards.forEach(card => {
+                if(category === 'todos') {
+                    card.style.display = 'flex';
+                } else {
+                    if(card.getAttribute('data-dept') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+
+        // 5. VALIDACIÓN DEL MINI QUIZ
+        function verifyAnswer(element, isCorrect) {
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('correct-choice', 'wrong-choice'));
+            const feedback = document.getElementById('feedback-area');
+            if(isCorrect) {
+                element.classList.add('correct-choice');
+                feedback.innerText = "¡Excelente! 'Trabajo, Estudio y Disciplina' es el lema oficial de la institución.";
+                feedback.style.color = "var(--correct)";
+            } else {
+                element.classList.add('wrong-choice');
+                feedback.innerText = "Respuesta incorrecta. Recuerda revisar la base institucional.";
+                feedback.style.color = "var(--wrong)";
+            }
+        }
+    </script>
+</body>
+</html>
